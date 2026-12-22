@@ -1,7 +1,7 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-site="jsp">
 
 <head>
   <meta charset="UTF-8">
@@ -32,6 +32,7 @@
   }
 </style>
 
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
 
 <body>
@@ -45,169 +46,10 @@
     </div>
   </div>
 <!-- Black Transparent Screen -->
-<span class="screen-darken"></span>
+
 <!-- End -->
 
-    <header class="header text-bg-secondary " id="header">
-      <div class="container-fluid">
-        <!-- Navigation Wrapper -->
-        <nav id="navbar_top" class="navbar navbar-expand-lg navbar-light ">
-          <!-- Desktop Logo -->
-          <a href="index.html" class="logo navbar-brand ">
-            <img src="assets/img/logo1.png" alt="logo">
-          </a>
-          <!-- End -->
-          <!-- Mobile menu bar button -->
-          <button class="navbar-toggler order-2 order-md-3" type="button" data-bs-toggle="collapse"
-            data-trigger="navbar_main" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <!-- End -->
-
-          <div class="mobile-offcanvas collapse navbar-collapse order-3 order-md-1" id="navbar_main">
-            <!-- Mobile slider menu from left -->
-            <div class="offcanvas-header1 ps-0 pt-0 mb-4">
-              <!-- Mobile logo -->
-              <a href="index.html" class="logo navbar-brand py-0">
-                <img src="assets/img/logo.png" alt="">
-              </a>
-              <!-- End -->
-              <!-- Mobile menu close button -->
-              <button class="btn-close float-end"></button>
-            </div>
-            <!-- End -->
-            <!-- Main menu for Desktop and Mobile -->
-            <ul class="navbar-nav mx-auto order-2">
-              <li class="nav-item">
-                <a href="index.html" class="nav-link">Home</a>
-              </li>
-              <li class="nav-item dropdown">
-                <a href="BMI.html" class="nav-link">BMI</a>
-              </li>
-              <li class="nav-item dropdown">
-                <a href="" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Fashions</a>
-                <div class="megasubmenu dropdown-menu">
-                  <div class="row gx-0">
-                    <div class="col-md-6">
-                      <h6 class="dropdown-header">Genders</h6>
-                      <ul class="ps-0">
-                        <li><a href="ManFashion.html" class="dropdown-item">Men</a></li>
-                        <li><a href="WomenFashion.html" class="dropdown-item">Women</a></li>
-                        <!-- <li><a href="pricing.html" class="dropdown-item">Pricing</a></li>
-                    <li><a href="faqs.html" class="dropdown-item">FAQ</a></li>
-                    <li><a href="404.html" class="dropdown-item">404 Error</a></li> -->
-                      </ul>
-                    </div>
-                    <div class="col-md-6">
-                      <h6 class="dropdown-header">Fashion Types </h6>
-                      <ul class="ps-0">
-                        <li><a href="WeddingGuestDresses.html" class="dropdown-item">Wedding Guest Dresses</a></li>
-                        <li><a href="PartyOutfits.html" class="dropdown-item">Party Outfits</a></li>
-                        <li><a href="BeachWear.html" class="dropdown-item">Beach Wears</a></li>
-                        <li><a href="WorkOutfit.html" class="dropdown-item">Work Outfits</a></li>
-                        <li><a href="StreetWear.html" class="dropdown-item">Street Wears</a></li>
-                        <li><a href="LuxryFashion.html" class="dropdown-item">Luxury Fashions</a></li>
-                           </ul>
-                    </div>
-                  </div>
-                </div>
-                
-              </li>
-              <li class="nav-item dropdown">
-                <a href="HairStyle.html" class="nav-link dropdown-toggle" id="navbarDropdown3" role="button"
-                  data-bs-toggle="dropdown">Hair Styles</a>
-                <div class="dropdown-menu p-0 p-md-3">
-                  <ul class="ps-0">
-                    <li><a href="MenHairStyle.html" class="dropdown-item">Men</a></li>
-                    <li><a href="WomenHairStyle.html" class="dropdown-item">Women</a></li>
-                
-                  </ul>
-                </div>
-              </li>
-              <li class="nav-item dropdown">
-                <a href="SkinCare.html" class="nav-link">Skincares</a>
-               
-              </li>
-               <li class="nav-item dropdown">
-                <a href="" class="nav-link dropdown-toggle" id="navbarDropdown3" role="button"
-                  data-bs-toggle="dropdown">Makeup</a>
-                <div class="dropdown-menu p-0 p-md-3">
-                  <ul class="ps-0">
-                    <li><a href="MenMakeUp.html" class="dropdown-item">Men</a></li>
-                    <li><a href="WomenMakeUp.html" class="dropdown-item">Women</a></li>
-                
-                  </ul>
-                </div>
-              </li>
-              <li class="nav-item">
-                <a href="about.html" class="nav-link">About Us</a>
-              </li>
-            </ul>
-
-            <!-- Main menu for Desktop and Mobile End -->
-            <!-- Mobile menu Footer -->
-            <div class="offcanvas-menu-footer d-lg-none">
-              <div>
-                +91 - 704233XXXX<br>
-                <a href="#">Info@gmail.com</a>
-                <nav class="social__links-type2 d-flex justify-content-start mt-2">
-                  <a href="https://www.twitter.com/"><i class="bi bi-twitter twitter-color"></i></a>
-                  <a href="https://www.facebook.com/"><i class="bi bi-facebook facebook-color"></i></a>
-                  <a href="https://www.instagram.com/"><i class="bi bi-instagram instagram-color"></i></a>
-                </nav>
-              </div>
-
-            </div>
-            <!-- End -->
-          </div>
-          <!-- End -->
-          <!-- Top Right section for Search -->
-          <!-- Top Right section for Search, Cart and Register Login -->
-        <div class="navbar-second order-1 order-md-2 ms-auto me-2">
-          <ul class="navbar-nav flex-row ecom-group">
-            <!-- Search toggle from top -->
-            <li class="nav-item">
-              <!-- Search Icon -->
-              <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTop" aria-controls="offcanvasTop"><i class="bi bi-search"></i></a>
-              <div class="offcanvas offcanvas-top" tabindex="-1" id="offcanvasTop" aria-labelledby="offcanvasTopLabel">
-                <div class="offcanvas-header container">
-                  <h5 id="offcanvasTopLabel">
-                    <a href="#" class="logo">
-                      <img src="assets/img/logo.png" alt="" >
-                    </a>
-                  </h5>
-                  <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
-                    aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body d-flex align-items-center justify-content-center">
-                  <div class="container">
-                    <div class="col-12">
-                      <div class="mb-5">
-                        <h1>Search</h1>
-                      </div>
-                      <div class="search">
-                        <input type="search" class="form-control" placeholder="Type keyword and hit search button">
-                        <button class="btn"> <i class="bi bi-search"></i> </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </li>
-            <!-- End -->
-            <!-- Cart Top Right -->
-            
-            <!-- Login -->
-            <li class="nav-item">
-              <a href="login.html"><i class="bi bi-person-fill"></i></a>
-            </li>
-            <!-- End -->
-          </ul>
-        </div>
-        </nav>
-        <!-- End -->
-      </div>
-    </header>
+    <%@ include file="/WEB-INF/jspf/header.jspf" %>
 
 
   <!-- main section -->
@@ -247,7 +89,7 @@
                 <div class="course_small-info d-flex justify-content-between">
                 
                 </div>
-                <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                 
 
               </div>
@@ -271,7 +113,7 @@
                 <div class="course_small-info d-flex justify-content-between">
                   
                 </div>
-                <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                 
               </div>
               <!-- Product Body Content End -->
@@ -293,7 +135,7 @@
                 <div class="course_small-info d-flex justify-content-between">
                 
                 </div>
-                <h3 class="product-title"><a href="RectangleBeachWearWomen.html">Bob Cut</a></h3>
+                <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                
               </div>
               <!-- Product Body Content End -->
@@ -329,7 +171,7 @@
                 <div class="course_small-info d-flex justify-content-between">
                  
                 </div>
-                <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                <h3 class="product-title"><a href="#">Bob Cut</a></h3>
               
           
               </div>
@@ -353,7 +195,7 @@
                   <div class="course_small-info d-flex justify-content-between">
                    
                   </div>
-                  <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                  <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                 
                 </div>
                 <!-- Product Body Content End -->
@@ -375,7 +217,7 @@
                   <div class="course_small-info d-flex justify-content-between">
                     
                   </div>
-                  <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                  <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                  
                 </div>
                 <!-- Product Body Content End -->
@@ -409,7 +251,7 @@
                 <div class="course_small-info d-flex justify-content-between">
                  
                 </div>
-                <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                <h3 class="product-title"><a href="#">Bob Cut</a></h3>
               
           
               </div>
@@ -433,7 +275,7 @@
                   <div class="course_small-info d-flex justify-content-between">
                    
                   </div>
-                  <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                  <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                   
                 </div>
                 <!-- Product Body Content End -->
@@ -455,7 +297,7 @@
                   <div class="course_small-info d-flex justify-content-between">
                     
                   </div>
-                  <h3 class="product-title"><a href="product-details.html">Bob Cut</a></h3>
+                  <h3 class="product-title"><a href="#">Bob Cut</a></h3>
                 
                 </div>
                 <!-- Product Body Content End -->
@@ -473,77 +315,7 @@
   </main>
 
   <!-- Footer section -->
- <footer class="footer pb-0">
-  <div class="container p-4">
-    <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-4" data-aos="fade-right" data-aos-once="ture"
-      data-aos-duration="500" data-aos-delay="20">
-      <!-- Col 1 -->
-      <div class="col">
-        <div class="footer__col-one">
-          <!-- Footer Logo -->
-          <a href="" class="footer-logo">
-            <img src="assets/img/logo1.png" alt="">
-          </a>
-          <!-- End -->
-         
-          
-        </div>
-        <div class="social-links">
-          <a href="#"><i class="bi bi-twitter"></i></a>
-          <a href="#"><i class="bi bi-facebook"></i></a>
-          <a href="#"><i class="bi bi-youtube"></i></a>
-          <a href="#"><i class="bi bi-linkedin"></i></a>
-        </div>
-      </div>
-      <!-- End -->
-      <!-- Col 2 -->
-      <div class="col" data-aos="fade-right" data-aos-once="ture" data-aos-duration="600" data-aos-delay="40">
-      
-        <ul class="mt-3">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="BMI.html">BMI</a></li>
-          <li><a href="ManFashion.html">Fashions</a></li>
-          <li><a href="MenHairStyle.html">HairStyles</a></li>
-        </ul>
-      </div>
-      <!-- End -->
-      <!-- Col 3 -->
-      <div class="col" data-aos="fade-right" data-aos-once="ture" data-aos-duration="700" data-aos-delay="60">
-     
-        <ul class="mt-3">
-          <li><a href="SkinCare.html">Skincares</a></li>
-          <li><a href="MenMakeUp.html">MakeUp</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <!-- End -->
-      <!-- Col 4 -->
-      <div class="col" data-aos="fade-right" data-aos-once="ture" data-aos-duration="800" data-aos-delay="80">
-        <h5>Conection with us</h5>
-        <address>
-          Timeless Trend Beauty<br>
-          University of computer studies, Taungoo<br>
-          <strong>Phone No.</strong> +959 980084844
-        </address>
-      </div>
-      <!-- End -->
-    </div>
-  </div>
-  <div class="container">
-    <div class="row footer-border-top p-3">
-      <!-- <div class="col-6 small text-white text-styling">
-        Copyright@2024. All Rights Reserved | Designed by : <a href="https://technoambience.com/" target="_blank" style="color: white;">Technoambience</a>
-      </div>
-      <div class="col-6 text-end text-white">
-        <i class="fa-brands fa-cc-visa fs-4"></i> 
-        <i class="fa-brands fa-cc-paypal fs-4"></i>
-        <i class="fa-brands fa-cc-stripe fs-4"></i>
-        <i class="fa-brands fa-cc-mastercard fs-4"></i>
-      </div> -->
-    </div>
-  </div>
-</footer>
+ <%@ include file="/WEB-INF/jspf/footer.jspf" %>
 <!-- Footer End -->
 
   <!-- Bootstrap js -->
@@ -562,6 +334,7 @@
   <script src="assets/js/function.js"></script>
 
 
+<script src="assets/js/site.js"></script>
 </body>
 
 </html>

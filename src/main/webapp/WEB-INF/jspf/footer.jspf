@@ -1,0 +1,10 @@
+<footer class="ttb-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5"><h5>Timeless Trends Beauty</h5><p>Fashion, hair, skincare and makeup ideas in one place.</p></div>
+      <div class="col-6 col-md-2"><h5>Explore</h5><a href="index.jsp">Home</a><br><a href="menfashion.jsp">Fashion</a><br><a href="skincares.jsp">Skincare</a></div>
+      <div class="col-6 col-md-2"><h5>More</h5><a href="bmi.jsp">BMI</a><br><a href="aboutus.jsp">About Us</a><br><a href="contact.jsp">Contact</a></div>
+      <div class="col-md-3"><h5>Connect</h5><address>University of Computer Studies, Taungoo<br><strong>Phone:</strong> +959 980084844</address></div>
+    </div>
+  </div>
+</footer>

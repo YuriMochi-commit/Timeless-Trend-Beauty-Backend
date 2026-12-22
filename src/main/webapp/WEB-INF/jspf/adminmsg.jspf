@@ -1,0 +1,3 @@
+<% String msgOk = request.getParameter("ok"); String msgErr = request.getParameter("error"); %>
+<% if (msgOk != null) { %><div class="alert alert-success">Saved.</div><% } %>
+<% if (msgErr != null) { %><div class="alert alert-danger"><%= mycrud.Html.esc(msgErr) %></div><% } %>

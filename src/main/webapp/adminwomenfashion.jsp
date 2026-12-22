@@ -1,313 +1,87 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@ page import="java.io.*" %>
-<%@ page import="java.sql.*" %>
-
-<%@ page import="java.util.*" %>
-<%@ page import="mycrud.womenfashion" %>
-
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.util.*,mycrud.*" %>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fashion</title>
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="assets/Admin Dashboard/Admin Dashboard/simple-admin-dashboard-master/css/bootstrap.css">
-  <link rel="stylesheet" href="assets/Admin Dashboard/Admin Dashboard/simple-admin-dashboard-master/css/style.css">
-  <link rel="stylesheet" href="assets/Admin Dashboard/Admin Dashboard/simple-admin-dashboard-master/css/dataTables.bootstrap5.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women fashion - Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/Admin%20Dashboard/Admin%20Dashboard/simple-admin-dashboard-master/css/bootstrap.css">
+  <link rel="stylesheet" href="assets/Admin%20Dashboard/Admin%20Dashboard/simple-admin-dashboard-master/css/style.css">
 </head>
-
 <body>
-    <!-- navbar -->
-    
-    <!-- navbar end -->
-<!-- sidebar -->
- <div class="offcanvas offcanvas-start bg-dark text-white sidebar-nav" tabindex="-1" id="offcanvasExample"
-    aria-labelledby="offcanvasExampleLabel">
-    <div class="offcanvas-header bg-dark shadow-sm d-block text-center">
-      <div class="offcanvas-title " id="offcanvasExampleLabel">
-        <a  style="font-size: 15px;" class="navbar-brand fw-bold" href="index.html">Timeless Trends Beauty</a>
+<%@ include file="/WEB-INF/jspf/adminnav.jspf" %>
+<main class="mt-3 p-2">
+  <div class="container">
+    <h1 class="fs-3 mb-3">Women fashion</h1>
+<%@ include file="/WEB-INF/jspf/adminmsg.jspf" %>
+<%
+  fashionDAO dao = new fashionDAO();
+  womenfashion edit = null;
+  String editId = request.getParameter("edit");
+  if (editId != null) {
+    try { edit = dao.getwomenfashion(Integer.parseInt(editId)); } catch (NumberFormatException e) { edit = null; }
+    if (edit != null && edit.getFid() == 0) edit = null;
+  }
+  List<womenfashion> list = dao.getwomenfashion();
+%>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm"><div class="card-body">
+          <h2 class="fs-5 mb-3"><%= edit == null ? "Add women fashion set" : "Edit set #" + edit.getFid() %></h2>
+          <form action="admin/manage" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="kind" value="fashion"><input type="hidden" name="gender" value="women">
+            <input type="hidden" name="action" value="<%= edit == null ? "insert" : "update" %>">
+            <% if (edit != null) { %><input type="hidden" name="id" value="<%= edit.getFid() %>"><% } %>
+        <div class="mb-2"><label class="form-label">Name 1</label><input class="form-control" name="f1name" required maxlength="100" value="<%= mycrud.Html.esc(edit == null ? "" : edit.getF1name()) %>"></div>
+        <div class="mb-3"><label class="form-label">Image 1</label><input class="form-control" type="file" name="f1image" accept="image/*"<%= edit == null ? " required" : "" %>></div>
+        <div class="mb-2"><label class="form-label">Name 2</label><input class="form-control" name="f2name" required maxlength="100" value="<%= mycrud.Html.esc(edit == null ? "" : edit.getF2name()) %>"></div>
+        <div class="mb-3"><label class="form-label">Image 2</label><input class="form-control" type="file" name="f2image" accept="image/*"<%= edit == null ? " required" : "" %>></div>
+        <div class="mb-2"><label class="form-label">Name 3</label><input class="form-control" name="f3name" required maxlength="100" value="<%= mycrud.Html.esc(edit == null ? "" : edit.getF3name()) %>"></div>
+        <div class="mb-3"><label class="form-label">Image 3</label><input class="form-control" type="file" name="f3image" accept="image/*"<%= edit == null ? " required" : "" %>></div>
+        <div class="mb-2"><label class="form-label">Name 4</label><input class="form-control" name="f4name" required maxlength="100" value="<%= mycrud.Html.esc(edit == null ? "" : edit.getF4name()) %>"></div>
+        <div class="mb-3"><label class="form-label">Image 4</label><input class="form-control" type="file" name="f4image" accept="image/*"<%= edit == null ? " required" : "" %>></div>
+        <div class="mb-2"><label class="form-label">Name 5</label><input class="form-control" name="f5name" required maxlength="100" value="<%= mycrud.Html.esc(edit == null ? "" : edit.getF5name()) %>"></div>
+        <div class="mb-3"><label class="form-label">Image 5</label><input class="form-control" type="file" name="f5image" accept="image/*"<%= edit == null ? " required" : "" %>></div>
+        <div class="mb-2"><label class="form-label">Name 6</label><input class="form-control" name="f6name" required maxlength="100" value="<%= mycrud.Html.esc(edit == null ? "" : edit.getF6name()) %>"></div>
+        <div class="mb-3"><label class="form-label">Image 6</label><input class="form-control" type="file" name="f6image" accept="image/*"<%= edit == null ? " required" : "" %>></div>
+        <button class="btn btn-success" type="submit"><%= edit == null ? "Add" : "Save changes" %></button>
+            <% if (edit != null) { %><a class="btn btn-link" href="adminwomenfashion.jsp">Cancel</a><% } else { %><% } %>
+            <% if (edit != null) { %><div class="form-text">Leave an image empty to keep the current one.</div><% } %>
+          </form>
+        </div></div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm"><div class="card-body">
+          <h2 class="fs-5 mb-3">Women fashion</h2>
+          <% if (list.isEmpty()) { %><p class="text-muted mb-0">Nothing yet.</p><% } else { %>
+          <div class="table-responsive"><table class="table table-bordered align-middle">
+            <thead><tr><th>Set</th><th>Name</th><th>Image</th><th>Actions</th></tr></thead>
+            <tbody>
+            <% for (womenfashion m : list) { %>
+          <tr><td><%= m.getFid() %></td><td><%= mycrud.Html.esc(m.getF1name()) %></td><td><img src="assets/fashionImg/womenfashion/<%= mycrud.Html.esc(m.getF1img()) %>" width="80" height="80" style="object-fit:cover" alt=""></td>
+          <td rowspan="6" class="text-nowrap"><a class="btn btn-sm btn-primary mb-1" href="adminwomenfashion.jsp?edit=<%= m.getFid() %>">Edit</a><form action="admin/manage" method="post" onsubmit="return confirm('Delete this item?');"><input type="hidden" name="kind" value="fashion"><input type="hidden" name="gender" value="women"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<%= m.getFid() %>"><button class="btn btn-sm btn-danger">Delete set</button></form></td></tr>
+          <tr><td><%= m.getFid() %></td><td><%= mycrud.Html.esc(m.getF2name()) %></td><td><img src="assets/fashionImg/womenfashion/<%= mycrud.Html.esc(m.getF2img()) %>" width="80" height="80" style="object-fit:cover" alt=""></td>
+          </tr>
+          <tr><td><%= m.getFid() %></td><td><%= mycrud.Html.esc(m.getF3name()) %></td><td><img src="assets/fashionImg/womenfashion/<%= mycrud.Html.esc(m.getF3img()) %>" width="80" height="80" style="object-fit:cover" alt=""></td>
+          </tr>
+          <tr><td><%= m.getFid() %></td><td><%= mycrud.Html.esc(m.getF4name()) %></td><td><img src="assets/fashionImg/womenfashion/<%= mycrud.Html.esc(m.getF4img()) %>" width="80" height="80" style="object-fit:cover" alt=""></td>
+          </tr>
+          <tr><td><%= m.getFid() %></td><td><%= mycrud.Html.esc(m.getF5name()) %></td><td><img src="assets/fashionImg/womenfashion/<%= mycrud.Html.esc(m.getF5img()) %>" width="80" height="80" style="object-fit:cover" alt=""></td>
+          </tr>
+          <tr><td><%= m.getFid() %></td><td><%= mycrud.Html.esc(m.getF6name()) %></td><td><img src="assets/fashionImg/womenfashion/<%= mycrud.Html.esc(m.getF6img()) %>" width="80" height="80" style="object-fit:cover" alt=""></td>
+          </tr>
+          <% } %>
+            </tbody>
+          </table></div>
+          <% } %>
+        </div></div>
       </div>
     </div>
-    <div class="offcanvas-body pt-3 p-0">
-      <nav class="navbar-dark">
-        <ul class="navbar-nav sidenav">
-          <li class="nav-link bordered px-3 active">
-            <a href="adminindex.jsp" class="nav-link px-3 active">
-              <span class="me-2"><i class="bi bi-speedometer2"></i></span>
-              <span>Dashboard</span>
-            </a>
-          </li>
-          
-
-          <li class="nav-link bordered px-3">
-            <a class="nav-link px-3 sidebar-link" data-bs-toggle="collapse" href="#collapseCategory" role="button"
-              aria-expanded="false" aria-controls="collapseCategory">
-              <span class="me-2">
-                <i class="bi bi-intersect"></i>
-              </span>
-              <span>Men</span>
-              <span class="right-icon ms-auto">
-                <i class="bi bi-chevron-down"></i>
-              </span>
-              
-            </a>
-            <div class="collapse" id="collapseCategory">
-            
-              <div>
-                <ul class="navbar-nav ps-3">
-                  <li>
-                    <a href="adminmenbodyshapeinsert.jsp" class="nav-link px-3">
-                      <span class="me-2"><i class="bi bi-1-circle"></i></span>
-                      <span>Men Body Type</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="adminmenfashion.jsp" class="nav-link px-3">
-                      <span class="me-2"><i class="bi bi-2-circle"></i></span>
-                      <span>Men Fashion</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </li>
-
-          <li class="nav-link bordered px-3">
-            <a class="nav-link px-3 sidebar-link" data-bs-toggle="collapse" href="#collapseCategory" role="button"
-              aria-expanded="false" aria-controls="collapseCategory">
-              <span class="me-2">
-                <i class="bi bi-intersect"></i>
-              </span>
-              <span>Women</span>
-              <span class="right-icon ms-auto">
-                <i class="bi bi-chevron-down"></i>
-              </span>
-              
-            </a>
-            <div class="collapse" id="collapseCategory">
-            
-              <div>
-                <ul class="navbar-nav ps-3">
-                  <li>
-                    <a href="adminwomenbodyshapeinsert.jsp" class="nav-link px-3">
-                      <span class="me-2"><i class="bi bi-1-circle"></i></span>
-                      <span>Women Body Type</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="adminwomenfashion.jsp" class="nav-link px-3">
-                      <span class="me-2"><i class="bi bi-2-circle"></i></span>
-                      <span>Women Fashion</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </li>
-          <li class="nav-link bordered px-3">
-            <a href="index.jsp" class="nav-link px-3">
-              <span class="me-2"><i class="bi bi-intersect"></i></span>
-              <span>Log Out</span>
-            </a>
-          </li>
-          
-          </li> 
-        </ul>
-      </nav>
-    </div>
   </div>
-<!-- sidebar end -->
-    <!-- main content -->
-    <main class="mt-3 p-2">
-        <div class="container">
-            <div class="page-title">
-                <div style="font-weight: 500;" class="fs-3">Fashion</div>
-            </div>
-            <nav class="mt-2 mb-4" style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Fashion</li>
-                </ol>
-            </nav>
-            <div class="row">
-                <div class="col-md-5">
-                    <div class="add-dept mt-5">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="page-title fs-5 fw-bold mb-4">
-                                    Add Fashion
-                                </div>
-                                <form action="insert1" method="post" enctype="multipart/form-data">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_name" class="form-label"> Fashion Name</label>
-                                                <input class="form-control" type="text" id="pg_name"
-                                                    name="f1name">
-                                            </div>
-                                            
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_image" class="form-label">Fashion Image</label>
-                                                <input class="form-control" type="file" id="pg_image" name="f1image">
-                                            </div>
+</main>
+<script src="assets/Admin%20Dashboard/Admin%20Dashboard/simple-admin-dashboard-master/js/bootstrap.bundle.min.js"></script>
 
-											<div class="mb-3 px-2">
-                                                <label for="pg_name" class="form-label"> Fashion Name</label>
-                                                <input class="form-control" type="text" id="pg_name"
-                                                    name="f2name">
-                                            </div>
-                                            
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_image" class="form-label">Fashion Image</label>
-                                                <input class="form-control" type="file" id="pg_image" name="f2image">
-                                            </div>
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_name" class="form-label"> Fashion Name</label>
-                                                <input class="form-control" type="text" id="pg_name"
-                                                    name="f3name">
-                                            </div>
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_image" class="form-label">Fashion Image</label>
-                                                <input class="form-control" type="file" id="pg_image" name="f3image">
-                                            </div>
-                                           <div class="mb-3 px-2">
-                                                <label for="pg_name" class="form-label"> Fashion Name</label>
-                                                <input class="form-control" type="text" id="pg_name"
-                                                    name="f4name">
-                                            </div>
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_image" class="form-label">Fashion Image</label>
-                                                <input class="form-control" type="file" id="pg_image" name="f4image">
-                                            </div>
-                                            
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_name" class="form-label"> Fashion Name</label>
-                                                <input class="form-control" type="text" id="pg_name"
-                                                    name="f5name">
-                                            </div>
-                                            
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_image" class="form-label">Fashion Image</label>
-                                                <input class="form-control" type="file" id="pg_image" name="f5image">
-                                            </div>
-                                            
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_name" class="form-label"> Fashion Name</label>
-                                                <input class="form-control" type="text" id="pg_name"
-                                                    name="f6name">
-                                            </div>
-                                            
-                                            <div class="mb-3 px-2">
-                                                <label for="pg_image" class="form-label">Fashion Image</label>
-                                                <input class="form-control" type="file" id="pg_image" name="f6image">
-                                            </div>
-                                            
-                                            
-                                            <div class="col-12 mt-md-4">
-                                                <div class="mb-3 px-2">
-                                                    <button type="submit" class="btn btn-success"> Insert </button>
-                                                </div>
-                                            </div>
-											
-                                            
-                                            
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-<jsp:useBean id="c" class="mycrud.mentrianglefashion" />
-<jsp:setProperty property="*" name="cag"/>
-<jsp:useBean id="cag" class="mycrud.fashionDAO"></jsp:useBean>
-<%
-ArrayList<womenfashion>mtflist=cag.getwomenfashion() ;
-%>
-                <div class="col-md-7">
-                    <div class="all-student mt-5">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="page-title fs-5 fw-bold mb-4">
-                                    Women Fashions
-                                </div>
-                                <table id="datatable" class="table table-striped table-bordered" style="width:100%">
-                                    <thead>
-                                        <tr>
-                                            <th>Id</th>
-                                            <th>Name</th>
-                                            <th>Image</th>
-                                            <th>Delete</th>
-                                             
-                                        </tr>
-                                    </thead>
-										
-                                    <tbody>
-                                   
-                 					<%int i=1;
-               							 for (womenfashion m:mtflist){
-                  						 %>
-                                        <tr>
-                                            <td><%=i++%></td>
-                                            <td><%=m.getF1name() %></td>
-                                            <td><img src="assets/fashionImg/womenfashion/<%=m.getF1img()%>"  width="100" height="100"></td>
-                                        	<td><button type="reset" class="btn btn-warning"><a href="adminwomendelete.jsp?id=<%=m.getFid() %>"> Delete</button></a></td>
-                                        </tr>
-                                        <tr>
-                                          <td><%=i++%></td>
-                                            <td><%=m.getF2name() %></td>
-                                            <td><img src="assets/fashionImg/womenfashion/<%=m.getF2img()%>"  width="100" height="100"></td>
-                                        	<td><button type="reset" class="btn btn-warning"><a href="adminwomendelete.jsp?id=<%=m.getFid()%>"> Delete</button></a> </td>
-                                        </tr>
-                                        <tr>
-                                            <td><%=i++%></td>
-                                            <td><%=m.getF3name() %></td>
-                                            <td><img src="assets/fashionImg/womenfashion/<%=m.getF3img()%>"  width="100" height="100"></td>
-                                        	<td><button type="reset" class="btn btn-warning"><a href="adminwomendelete.jsp?id=<%=m.getFid() %>"> Delete</button></a> </td>
-                                        </tr>
-                                        <tr>
-                                            <td><%=i++%></td>
-                                            <td><%=m.getF4name() %></td>
-                                            <td><img src="assets/fashionImg/womenfashion/<%=m.getF4img()%>"  width="100" height="100"></td>
-                                        	<td><button type="reset" class="btn btn-warning"><a href="adminwomendelete.jsp?id=<%=m.getFid() %>"> Delete</button></a> </td>
-                                        </tr>
-                                        <tr>
-                                            <td><%=i++%></td>
-                                            <td><%=m.getF5name() %></td>
-                                            <td><img src="assets/fashionImg/womenfashion/<%=m.getF5img()%>"  width="100" height="100"></td>
-                                        	<td><button type="reset" class="btn btn-warning"><a href="adminwomendelete.jsp?id=<%=m.getFid() %>"> Delete</button></a> </td>
-                                        </tr>
-                                        <tr>
-                                           <td><%=i++%></td>
-                                            <td><%=m.getF6name() %></td>
-                                            <td><img src="assets/fashionImg/womenfashion/<%=m.getF6img()%>"  width="100" height="100"></td>
-                                        	<td><button type="reset" class="btn btn-warning"><a href="adminwomendelete.jsp?id=<%=m.getFid()%>"> Delete</button></a> </td>
-                                        </tr>
-                                        
-                                        <%} %>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- main content end-->
-
-    <script src="js/jquery-3.5.1.js"></script>
-    <script src="js/jquery.dataTables.min.js"></script>
- 
-    <script src="js/bootstrap.bundle.min.js"></script>
-
-    
 </body>
-
 </html>

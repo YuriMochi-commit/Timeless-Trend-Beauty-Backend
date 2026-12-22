@@ -46,3 +46,12 @@ Timeless Trends Beauty is an online web platform that combines fashion, makeup, 
 * **Programming Language:** JavaScript & Java (J2EE)
 * **Database:** MySQL
 * **Text Editor (IDE):** Eclipse, Visual Studio Code
+
+---
+
+## 🚀 Setup
+
+1. Create the database: `mysql -u root < database/schema.sql`
+2. Optional environment variables: `TTB_DB_URL`, `TTB_DB_USER`, `TTB_DB_PASSWORD`, `TTB_ADMIN_EMAIL`, `TTB_ADMIN_PASSWORD` (defaults: local MySQL `project` database, root with empty password, admin `admin@gmail.com` / `123` - change it before sharing the site).
+3. Deploy the project to Tomcat 9 (Servlet 4 / `javax.servlet`) and open `index.jsp`.
+4. Admin pages (`admin*.jsp`) need an admin login; uploads are saved under `assets/fashionImg/` and `assets/BodyShape/`.

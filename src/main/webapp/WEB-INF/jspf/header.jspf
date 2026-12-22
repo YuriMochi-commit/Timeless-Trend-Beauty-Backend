@@ -1,0 +1,16 @@
+<header class="ttb-header" id="header">
+  <nav class="navbar navbar-expand-xl navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="index.jsp"><img src="assets/img/logo1.png" alt="Timeless Trends Beauty"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto"><li class="nav-item"><a class="nav-link" href="index.jsp">Home</a></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Fashion</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="menfashion.jsp">Men</a></li><li><a class="dropdown-item" href="womenfashion.jsp">Women</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="weddingguestdresses.jsp">Wedding Guest Dresses</a></li><li><a class="dropdown-item" href="partyoutfits.jsp">Party Outfits</a></li><li><a class="dropdown-item" href="beachwears.jsp">Beach Wear</a></li><li><a class="dropdown-item" href="workoutfits.jsp">Work Outfits</a></li><li><a class="dropdown-item" href="streetwears.jsp">Street Wear</a></li><li><a class="dropdown-item" href="luxuryfashions.jsp">Luxury Fashion</a></li></ul></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hair Styles</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="menfaceshape.jsp">Men</a></li><li><a class="dropdown-item" href="womenfaceshape.jsp">Women</a></li></ul></li><li class="nav-item"><a class="nav-link" href="skincares.jsp">Skincare</a></li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Makeup</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="menmakeup.jsp">Men</a></li><li><a class="dropdown-item" href="womenmakeup.jsp">Women</a></li></ul></li><li class="nav-item"><a class="nav-link" href="bmi.jsp">BMI</a></li><li class="nav-item"><a class="nav-link" href="aboutus.jsp">About</a></li><li class="nav-item"><a class="nav-link" href="contact.jsp">Contact</a></li></ul>
+        <form class="ttb-search me-xl-3" role="search">
+          <input class="form-control form-control-sm" type="search" id="site-search" placeholder="Search..." aria-label="Search" autocomplete="off">
+          <ul class="ttb-results" id="site-results" hidden></ul>
+        </form>
+        <% if (session.getAttribute("user") != null) { %><a class="btn btn-outline-secondary btn-sm" href="logout">Log out</a><% } else { %><a class="btn btn-primary btn-sm" href="login.jsp">Log in</a><% } %>
+      </div>
+    </div>
+  </nav>
+</header>

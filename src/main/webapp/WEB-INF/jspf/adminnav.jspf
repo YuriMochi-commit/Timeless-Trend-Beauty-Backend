@@ -1,0 +1,13 @@
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="adminindex.jsp">Timeless Trends Beauty - Admin</a>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline-light" href="adminmenbodyshapeinsert.jsp">Men body types</a>
+      <a class="btn btn-sm btn-outline-light" href="adminmenfashion.jsp">Men fashion</a>
+      <a class="btn btn-sm btn-outline-light" href="adminwomenbodyshapeinsert.jsp">Women body types</a>
+      <a class="btn btn-sm btn-outline-light" href="adminwomenfashion.jsp">Women fashion</a>
+      <a class="btn btn-sm btn-outline-light" href="index.jsp">View site</a>
+      <a class="btn btn-sm btn-warning" href="logout">Log out</a>
+    </div>
+  </div>
+</nav>
